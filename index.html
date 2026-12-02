@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>LH Learning</title>
+<meta name="application-name" content="LH Learning">
+<meta name="apple-mobile-web-app-title" content="LH Learning">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#16324f">
+<meta name="description" content="Lighthouse Learning: The Lighthouse way, one page at a time.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--navy:#16324f;--navy2:#21486f;--amber:#f2a541;--bg:#f6f4ef;--card:#fff;--ink:#1d2430;--mute:#5d6673;--line:#e3dfd6;
+--beg:#2e7d4f;--begbg:#e8f4ec;--int:#1f5fa8;--intbg:#e7f0fb;--adv:#6a3fa0;--advbg:#f1eafa;--ex:#a4610f;--exbg:#fdf3e4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--int)}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;flex:1;min-width:0}
+header.top .brand img{width:30px;height:30px;border-radius:7px}
+header.top button,header.top a.ic{background:transparent;border:0;color:#fff;font-size:22px;padding:6px 8px;border-radius:8px;cursor:pointer;text-decoration:none;line-height:1}
+header.top button:active{background:rgba(255,255,255,.15)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:22px 18px 18px;margin-bottom:16px}
+.hero h1{margin:0 0 4px;font-size:24px;line-height:1.2}
+.hero p{margin:0 0 14px;opacity:.9;font-size:15px}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;font-size:18px;padding:14px 14px;border-radius:12px;border:0;outline:none;box-shadow:inset 0 0 0 2px transparent}
+.search input:focus{box-shadow:inset 0 0 0 3px var(--amber)}
+.search button{font-size:17px;padding:0 16px;border:0;border-radius:12px;background:var(--amber);color:#2b1c00;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:6px 11px;font-size:14px;cursor:pointer}
+.sec-title{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:22px 4px 8px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+a.card{display:block;color:inherit;text-decoration:none}
+a.card:active{background:#faf8f3}
+a.card.ch,.ch{display:flex;gap:12px;align-items:flex-start}
+.ch .num{flex:0 0 38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ch.soon .num{background:#c9c4b8}
+.ch h3{margin:0;font-size:17px}
+.ch p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;vertical-align:2px;margin-left:6px}
+.badge.live{background:#dff3e6;color:var(--beg)}
+.badge.soon{background:#eee9df;color:#7a705d}
+.az{display:flex;flex-wrap:wrap;gap:4px}
+.az a,.az span{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:8px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--navy);font-weight:700}
+.az span{color:#c3bdb1;background:transparent}
+.crumbs{font-size:14px;color:var(--mute);margin:2px 2px 8px}
+.crumbs a{color:var(--mute)}
+h1.pt{font-size:27px;line-height:1.2;margin:4px 0 6px}
+.summary{color:var(--mute);margin:0 0 12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:15px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#2b1c00;font-weight:700}
+.btn.on{background:#fff4dd;border-color:var(--amber)}
+.jump{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
+.jump a{white-space:nowrap;font-size:14px;text-decoration:none;border-radius:99px;padding:6px 12px;font-weight:600}
+.lvl{border-radius:16px;padding:4px 16px 10px;margin:14px 0;border:1px solid var(--line);background:#fff;scroll-margin-top:70px}
+.lvl>.lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px}
+.lvl>.lh h2{font-size:19px;margin:0}
+.lvl .tag{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 8px}
+.beginner{border-left:6px solid var(--beg)} .beginner .tag,.jump .j-beginner{background:var(--begbg);color:var(--beg)}
+.intermediate{border-left:6px solid var(--int)} .intermediate .tag,.jump .j-intermediate{background:var(--intbg);color:var(--int)}
+.advanced{border-left:6px solid var(--adv)} .advanced .tag,.jump .j-advanced{background:var(--advbg);color:var(--adv)}
+.example{border-left:6px solid var(--ex);background:var(--exbg)} .example .tag,.jump .j-example{background:#fbe3c0;color:var(--ex)}
+.gofurther{border-left:6px solid #7a705d} .gofurther .tag,.jump .j-gofurther{background:#eee9df;color:#5d5444}
+.quizbox{border-left:6px solid var(--navy)} .quizbox .tag,.jump .j-quiz{background:#e3e9f1;color:var(--navy)}
+.listen{border:0;background:transparent;font-size:14px;color:var(--mute);cursor:pointer;padding:6px 4px;white-space:nowrap}
+.listen.on{color:var(--int);font-weight:700}
+.body p{margin:10px 0}
+.body ul,.body ol{padding-left:22px;margin:8px 0}
+.body li{margin:4px 0}
+.body blockquote{margin:10px 0;padding:8px 12px;background:#f3f0e8;border-radius:8px;font-style:italic}
+mark{background:#ffe7a8;padding:0 2px;border-radius:3px}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q:first-of-type{border-top:0}
+.q .qt{font-weight:650;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt.right{background:#e3f5e9;border-color:#7cc596}
+.opt.wrong{background:#fbe6e6;border-color:#e39b9b}
+.fb{font-size:15px;margin-top:6px}
+.fb.ok{color:var(--beg)} .fb.no{color:#a33}
+.score{font-weight:700;margin:10px 0}
+.related a{display:block}
+.pn{display:flex;gap:8px;margin-top:16px}
+.pn a{flex:1}
+.res .rt{font-weight:700}
+.res .rs{font-size:13px;color:var(--mute)}
+.res .rx{font-size:15px;margin-top:4px}
+.gl dt{font-weight:750;margin-top:12px}
+.gl dd{margin:2px 0 0;color:#333}
+.gl .where{font-size:13px}
+.gl h3{margin:20px 0 4px;color:var(--navy);border-bottom:2px solid var(--line);scroll-margin-top:70px}
+.muted{color:var(--mute)} .small{font-size:14px}
+.reportbar{margin:26px 0 0;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 6px}
+.sheet label{display:block;font-weight:650;margin:12px 0 4px;font-size:15px}
+.sheet input,.sheet select,.sheet textarea{width:100%;font-size:17px;padding:11px;border:1px solid #cfc9bd;border-radius:10px;font-family:inherit}
+.sheet textarea{min-height:110px}
+.sheet .row{display:flex;gap:8px;margin-top:16px}
+.sheet .row .btn{flex:1;justify-content:center;padding:13px}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d2430;color:#fff;padding:11px 16px;border-radius:12px;font-size:15px;z-index:60;display:none;max-width:90%}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.soonbox{background:#fff;border:1px dashed #c9c4b8;border-radius:14px;padding:16px}
+.soonbox li{margin:4px 0}
+footer.foot{font-size:13px;color:var(--mute);text-align:center;margin-top:30px}
+.trnote{background:#eef4ff;border:1px solid #c9d8f5;border-radius:10px;padding:9px 12px;font-size:14px;margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.trnote .btn{padding:5px 9px;font-size:13px}
+[dir=rtl]{text-align:right}
+[dir=rtl] ul,[dir=rtl] ol{padding-right:22px;padding-left:0}
+.langlist .btn{width:100%;justify-content:space-between;margin:4px 0;padding:12px}
+.langlist .btn.on{font-weight:700}
+@media (min-width:700px){body{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><img src="icons/icon-192.png" alt=""><span>LH Learning</span></a>
+  <a class="ic" href="#/search/" title="Search" aria-label="Search">🔍</a>
+  <a class="ic" href="#/index" title="Index" aria-label="Index A to Z">A–Z</a>
+  <button class="ic" id="langtop" title="Language" aria-label="Choose a language">🌐</button>
+  <a class="ic" href="#/me" title="My bookmarks and scores" aria-label="My page">☆</a>
+</header>
+<main id="app"><div class="empty">Loading…</div></main>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script src="config.js?v=2026-12-02T08:14:47"></script>
+<script src="app.js?v=2026-12-02T08:14:47"></script>
+</body>
+</html>
