@@ -1,0 +1,1 @@
+window.LT_CONFIG = {"apiUrl": "https://script.google.com/macros/s/AKfycbxE_pA1aFSVAXEst7NjWyJRoEYRNTfi0pFkag3Xwxi9OMTFrwfPlJHXwLGeQa2cNQYw/exec", "reporters": ["Troy", "Preet", "Seung", "Kirsten", "Matt", "Michael"]};
